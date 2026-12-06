@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>0xTenka0p auto clicker</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <style>
+    :root {
+      --rgb-accent: hsl(217, 91%, 60%);
+      --rgb-glow: hsla(217, 91%, 60%, 0.35);
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #0b0d14;
+      color: #f3f4f6;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+    }
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .rgb-border {
+      border: 1px solid var(--rgb-accent);
+      box-shadow: 0 0 24px -8px var(--rgb-glow);
+    }
+    .rgb-text {
+      color: var(--rgb-accent);
+    }
+    .rgb-bg {
+      background-color: var(--rgb-accent);
+    }
+    .glass-card {
+      background: rgba(19, 22, 34, 0.88);
+      backdrop-filter: blur(10px);
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-blue-500/30">
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 border-b border-[#232836] bg-[#0b0d14]/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="flex items-center gap-2 text-base font-bold tracking-tight">
+        <span class="inline-block h-2.5 w-2.5 rounded-full rgb-bg"></span>
+        <span class="rgb-text">0xTenka0p</span>
+        <span class="text-gray-200">auto clicker</span>
+      </a>
+      <nav class="hidden items-center gap-6 text-sm text-gray-300 sm:flex">
+        <a href="#features" class="transition hover:text-white">Features</a>
+        <a href="#changelog" class="transition hover:text-white">What's New</a>
+        <a href="#cps-test" class="transition hover:text-white">CPS Test</a>
+        <a href="#setup" class="transition hover:text-white">Quick Start</a>
+      </nav>
+      <a href="0xTenka0p%20auto%20clicker.exe" download="0xTenka0p auto clicker.exe" class="rounded-lg px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 rgb-bg">
+        Download .exe
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="relative z-10 mx-auto max-w-5xl px-4 pb-20 pt-12 sm:px-6 sm:pt-16">
+    <!-- Hero -->
+    <section class="text-center">
+      <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-[#2b334b] bg-[#131622]/90 px-3.5 py-1 text-xs font-medium text-gray-300">
+        <span class="h-2 w-2 rounded-full bg-green-400"></span>
+        v2.0 Update • Built for Roblox: Booga Booga (Reborn) • Windows .exe
+      </div>
+      <h1 class="mx-auto max-w-2xl text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
+        <span class="rgb-text">0xTenka0p</span> auto clicker
+      </h1>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-gray-400 sm:text-base">
+        Standalone Windows utility designed for <strong class="text-gray-200">Booga Booga (Reborn)</strong> in Roblox — featuring a 1ms Win32 <code class="text-gray-200">SendInput</code> click engine, <strong class="text-gray-200">Volt</strong> &amp; <strong class="text-gray-200">Shift Volt</strong> macros, a draggable <strong class="text-gray-200">Keystrokes Overlay</strong>, and an exact <strong class="text-gray-200">Input Recorder</strong>.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
+        <a href="0xTenka0p%20auto%20clicker.exe" download="0xTenka0p auto clicker.exe" class="rounded-xl px-6 py-3 text-sm font-semibold text-white shadow-lg transition hover:opacity-90 rgb-bg">
+          Download .exe
+        </a>
+        <a href="#cps-test" class="rounded-xl border border-[#2b334b] bg-[#171a23] px-6 py-3 text-sm font-semibold text-gray-200 transition hover:border-gray-500 hover:text-white">
+          Test Your CPS
+        </a>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="mt-16 sm:mt-20">
+      <h2 class="mb-6 text-center text-xl font-bold text-white sm:text-2xl">Core Features</h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div class="glass-card rounded-2xl p-5 rgb-border">
+          <div class="mb-2 text-sm font-bold rgb-text">01 • Precision Win32 Engine</div>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Powered by native <code class="rounded bg-[#1b2030] px-1.5 py-0.5 text-xs text-gray-200">SendInput</code>, <code class="rounded bg-[#1b2030] px-1.5 py-0.5 text-xs text-gray-200">timeBeginPeriod(1)</code>, and elevated thread priority for zero-stutter CPS, live CPS readout, <strong class="text-gray-200">Variation (%)</strong>, <strong class="text-gray-200">Duty Cycle (%)</strong>, and click/time limits.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 rgb-border">
+          <div class="mb-2 text-sm font-bold rgb-text">02 • Volt &amp; Shift Volt Macros</div>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Dedicated <strong class="text-gray-200">Volt</strong> tab: fire 3 rapid <code class="rounded bg-[#1b2030] px-1.5 py-0.5 text-xs text-gray-200">V</code> taps from your bound key / <strong class="text-gray-200">M4 / M5</strong>, or trigger instantly with <strong class="text-gray-200">SHIFT</strong>. Note: Game-specific macros like Volt &amp; Shift Volt are tailored for Booga Booga (Reborn) and may not work in other Roblox places.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 rgb-border">
+          <div class="mb-2 text-sm font-bold rgb-text">03 • Keystrokes Overlay</div>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Always-on-top floating <strong class="text-gray-200">WASD, Shift, Space, LMB &amp; RMB</strong> HUD that lights up on every press and auto-click. Resize freely from <strong class="text-gray-200">50% to 220%</strong> and drag anywhere on screen.
+          </p>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 rgb-border">
+          <div class="mb-2 text-sm font-bold rgb-text">04 • Input Recorder &amp; Auto-Save</div>
+          <p class="text-sm leading-relaxed text-gray-400">
+            Record exact keyboard &amp; mouse holds, clicks, scroll, and cursor movement (<strong class="text-gray-200">F8</strong> Rec / <strong class="text-gray-200">F9</strong> Play) with <strong class="text-gray-200">Speed (x)</strong> and <strong class="text-gray-200">Loop</strong>. All settings and macros auto-save next to the app.
+          </p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- What's New / Changelog -->
+    <section id="changelog" class="mt-16 sm:mt-20">
+      <div class="glass-card rounded-2xl p-6 rgb-border sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-xl font-bold text-white">What's New in v2.0</h2>
+          <span class="rounded-full bg-[#1b2030] px-3 py-1 text-xs font-semibold rgb-text">Latest Release</span>
+        </div>
+        <ul class="mt-4 space-y-2.5 text-sm text-gray-300">
+          <li><strong class="text-white">• Standalone .exe Build:</strong> No Python installation needed — download and run directly. Config &amp; macros auto-save next to the app.</li>
+          <li><strong class="text-white">• Upgraded Win32 Engine:</strong> Native <code class="rounded bg-[#1b2030] px-1.5 py-0.5 text-xs text-gray-200">SendInput</code> + <code class="rounded bg-[#1b2030] px-1.5 py-0.5 text-xs text-gray-200">THREAD_PRIORITY_HIGHEST</code> eliminates click stutters and adds a live CPS &amp; click counter.</li>
+          <li><strong class="text-white">• Redesigned RGB UI:</strong> Smooth rounded buttons, pill toggle switches, and 3-layer parallax snow.</li>
+          <li><strong class="text-white">• New Keystrokes Overlay Tab:</strong> Floating <strong class="text-gray-100">WASD, Shift, Space, LMB &amp; RMB</strong> HUD with <strong class="text-gray-100">50%–220%</strong> scaling and drag-to-move positioning.</li>
+          <li><strong class="text-white">• New Input Recorder Tab:</strong> Exact keyboard &amp; mouse hold recorder (<strong class="text-gray-100">F8</strong> Rec / <strong class="text-gray-100">F9</strong> Play) with speed control, loop mode, and optional cursor movement recording.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Interactive CPS Tester -->
+    <section id="cps-test" class="mt-16 sm:mt-20">
+      <div class="glass-card rounded-2xl p-6 rgb-border sm:p-8">
+        <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 class="text-xl font-bold text-white">Live CPS Tester</h2>
+            <p class="mt-1 text-xs text-gray-400">Click the pad below (or test your auto-clicker) for 5 seconds.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="cps-mode-5s" type="button" class="rounded-lg px-3 py-1.5 text-xs font-semibold text-white rgb-bg">5s Test</button>
+            <button id="cps-mode-free" type="button" class="rounded-lg bg-[#21273a] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:text-white">Free Mode</button>
+            <button id="cps-reset" type="button" class="rounded-lg bg-[#21273a] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:text-white">Reset</button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-3 gap-3 text-center">
+          <div class="rounded-xl bg-[#1b2030] p-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Current CPS</div>
+            <div id="stat-cps" class="mt-1 text-2xl font-extrabold rgb-text">0.0</div>
+          </div>
+          <div class="rounded-xl bg-[#1b2030] p-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Clicks</div>
+            <div id="stat-clicks" class="mt-1 text-2xl font-extrabold text-white">0</div>
+          </div>
+          <div class="rounded-xl bg-[#1b2030] p-3">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Time</div>
+            <div id="stat-time" class="mt-1 text-2xl font-extrabold text-white">0.0s</div>
+          </div>
+        </div>
+
+        <button id="cps-pad" type="button" class="mt-5 flex h-44 w-full select-none flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#343d58] bg-[#0f121c] text-center transition active:scale-[0.99]">
+          <span id="pad-label" class="text-lg font-bold text-white">Click Here to Start</span>
+          <span id="pad-sub" class="mt-1 text-xs text-gray-400">Supports Left Click • Real-time CPS readout</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Setup -->
+    <section id="setup" class="mt-16 sm:mt-20">
+      <div class="glass-card rounded-2xl p-6 rgb-border sm:p-8">
+        <h2 class="text-xl font-bold text-white">Quick Start</h2>
+        <p class="mt-1 text-sm text-gray-400">No Python or extra libraries required — just download <code class="text-gray-200">0xTenka0p auto clicker.exe</code> and launch it.</p>
+
+        <div class="mt-5 flex flex-wrap gap-3 text-xs text-gray-400">
+          <span class="rounded-lg bg-[#1b2030] px-3 py-1.5"><strong class="text-gray-200">F6</strong> — Start Clicker</span>
+          <span class="rounded-lg bg-[#1b2030] px-3 py-1.5"><strong class="text-gray-200">F7</strong> — Stop Clicker</span>
+          <span class="rounded-lg bg-[#1b2030] px-3 py-1.5"><strong class="text-gray-200">F8</strong> — Record Macro</span>
+          <span class="rounded-lg bg-[#1b2030] px-3 py-1.5"><strong class="text-gray-200">F9</strong> — Play / Stop Macro</span>
+          <span class="rounded-lg bg-[#1b2030] px-3 py-1.5"><strong class="text-gray-200">SHIFT</strong> — Shift Volt Burst</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="relative z-10 border-t border-[#1e2230] py-6 text-center text-xs text-gray-500">
+    0xTenka0p auto clicker • Built for Booga Booga (Reborn)
+  </footer>
+
+  <script>
+    const canvas = document.getElementById("snow-canvas");
+    const ctx = canvas.getContext("2d");
+    let flakes = [];
+    let hue = 210;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initSnow() {
+      flakes = [];
+      const count = Math.min(75, Math.max(35, Math.floor(window.innerWidth / 18)));
+      for (let i = 0; i < count; i++) {
+        flakes.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 1.2 + Math.random() * 2.5,
+          vy: 0.5 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "rgba(224, 242, 254, 0.85)";
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.phase += 0.03;
+        f.x += Math.sin(f.phase) * 0.45;
+        if (f.y > canvas.height + 6) {
+          f.y = -6;
+          f.x = Math.random() * canvas.width;
+        }
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      hue = (hue + 0.4) % 360;
+      document.documentElement.style.setProperty("--rgb-accent", `hsl(${hue}, 82%, 62%)`);
+      document.documentElement.style.setProperty("--rgb-glow", `hsla(${hue}, 82%, 62%, 0.35)`);
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initSnow();
+    });
+    resizeCanvas();
+    initSnow();
+    requestAnimationFrame(animate);
+
+    let mode = "5s";
+    let clicks = 0;
+    let startTime = 0;
+    let active = false;
+    let finished = false;
+    let cpsTimer = null;
+
+    const statCps = document.getElementById("stat-cps");
+    const statClicks = document.getElementById("stat-clicks");
+    const statTime = document.getElementById("stat-time");
+    const padLabel = document.getElementById("pad-label");
+    const padSub = document.getElementById("pad-sub");
+    const btn5s = document.getElementById("cps-mode-5s");
+    const btnFree = document.getElementById("cps-mode-free");
+    const pad = document.getElementById("cps-pad");
+
+    function updateStats() {
+      if (!active) return;
+      const elapsed = (performance.now() - startTime) / 1000;
+      if (mode === "5s" && elapsed >= 5.0) {
+        active = false;
+        finished = true;
+        clearInterval(cpsTimer);
+        const finalCps = (clicks / 5.0).toFixed(1);
+        statCps.textContent = finalCps;
+        statTime.textContent = "5.0s";
+        padLabel.textContent = `Result: ${finalCps} CPS`;
+        padSub.textContent = "Press Reset to test again";
+        return;
+      }
+      const safeElapsed = Math.max(0.05, elapsed);
+      statCps.textContent = (clicks / safeElapsed).toFixed(1);
+      statClicks.textContent = String(clicks);
+      statTime.textContent = `${elapsed.toFixed(1)}s`;
+    }
+
+    function resetTester() {
+      active = false;
+      finished = false;
+      clicks = 0;
+      startTime = 0;
+      clearInterval(cpsTimer);
+      statCps.textContent = "0.0";
+      statClicks.textContent = "0";
+      statTime.textContent = "0.0s";
+      padLabel.textContent = "Click Here to Start";
+      padSub.textContent = mode === "5s" ? "5-second test • Real-time CPS readout" : "Free mode • Click continuously";
+    }
+
+    btn5s.addEventListener("click", () => {
+      mode = "5s";
+      btn5s.className = "rounded-lg px-3 py-1.5 text-xs font-semibold text-white rgb-bg";
+      btnFree.className = "rounded-lg bg-[#21273a] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:text-white";
+      resetTester();
+    });
+
+    btnFree.addEventListener("click", () => {
+      mode = "free";
+      btnFree.className = "rounded-lg px-3 py-1.5 text-xs font-semibold text-white rgb-bg";
+      btn5s.className = "rounded-lg bg-[#21273a] px-3 py-1.5 text-xs font-semibold text-gray-300 hover:text-white";
+      resetTester();
+    });
+
+    document.getElementById("cps-reset").addEventListener("click", resetTester);
+
+    pad.addEventListener("mousedown", (e) => {
+      if (e.button !== 0 || finished) return;
+      if (!active) {
+        active = true;
+        clicks = 0;
+        startTime = performance.now();
+        padLabel.textContent = "Keep Clicking!";
+        clearInterval(cpsTimer);
+        cpsTimer = setInterval(updateStats, 50);
+      }
+      clicks += 1;
+      statClicks.textContent = String(clicks);
+      updateStats();
+    });
+  </script>
+</body>
+</html>
